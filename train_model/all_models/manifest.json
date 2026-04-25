@@ -1,0 +1,29 @@
+{
+  "models": [
+    {
+      "name": "Logistic",
+      "type": "sklearn",
+      "path": "all_models\\Logistic.joblib"
+    },
+    {
+      "name": "NaiveBayes",
+      "type": "sklearn",
+      "path": "all_models\\NaiveBayes.joblib"
+    },
+    {
+      "name": "SVM",
+      "type": "sklearn",
+      "path": "all_models\\SVM.joblib"
+    },
+    {
+      "name": "RandomForest",
+      "type": "sklearn",
+      "path": "all_models\\RandomForest.joblib"
+    },
+    {
+      "name": "BERT",
+      "type": "transformer",
+      "path": "all_models\\BERT"
+    }
+  ]
+}

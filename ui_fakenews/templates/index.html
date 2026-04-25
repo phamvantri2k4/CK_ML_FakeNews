@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dự Đoán Văn Bản</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body{% if bg_image_url %} style="--bg-image-url: url('{{ bg_image_url }}');"{% endif %}>
+  <main class="page">
+    <section class="panel">
+      <h1>Phân Loại Tin Tức Fake News</h1>
+
+      <form method="post" class="form" id="predict-form">
+        <label for="text">Nhập Văn Bản Của Bạn:</label>
+        <textarea id="text" name="text" rows="7" placeholder="Nhập nội dung cần phân loại...">{{ text }}</textarea>
+
+        <label for="model_name">Chọn Mô Hình:</label>
+        <select id="model_name" name="model_name">
+          {% for m in models %}
+            <option value="{{ m.value }}" {% if selected_model == m.value %}selected{% endif %}>{{ m.display }}</option>
+          {% endfor %}
+        </select>
+
+        <button type="submit" id="predict-btn">Dự đoán</button>
+        <p class="submit-status" id="submit-status" hidden>Đang dự đoán, vui lòng chờ...</p>
+      </form>
+
+      {% if error %}
+        <div class="alert">{{ error }}</div>
+      {% endif %}
+    </section>
+
+    {% if result %}
+      <section class="result-panel">
+        <h2>Kết quả dự đoán:</h2>
+        <p class="line"><span>Mô hình:</span> {{ result.model_display }}</p>
+        <p class="line"><span>Kết luận:</span> <strong class="verdict {{ result.label_class }}">{{ result.label }}</strong></p>
+        {% if result.confidence is not none %}
+          <p class="confidence">Độ tin cậy: {{ "%.1f"|format(result.confidence * 100) }}%</p>
+        {% endif %}
+        {% if result.elapsed_ms is not none %}
+          <p class="timing">Thời gian xử lý: {{ "%.2f"|format(result.elapsed_ms) }} ms</p>
+        {% endif %}
+      </section>
+    {% endif %}
+  </main>
+
+  <script>
+    const form = document.getElementById("predict-form");
+    const button = document.getElementById("predict-btn");
+    const status = document.getElementById("submit-status");
+
+    if (form && button && status) {
+      form.addEventListener("submit", () => {
+        button.disabled = true;
+        button.textContent = "Đang dự đoán...";
+        status.hidden = false;
+        document.body.classList.add("is-loading");
+      });
+    }
+  </script>
+</body>
+</html>
